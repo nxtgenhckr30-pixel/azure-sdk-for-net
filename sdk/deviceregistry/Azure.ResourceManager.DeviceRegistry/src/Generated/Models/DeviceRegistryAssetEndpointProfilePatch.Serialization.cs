@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            AssetEndpointProfileUpdateProperties properties = default;
+            DeviceRegistryAssetEndpointProfileUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.DeviceRegistry.Models
                     {
                         continue;
                     }
-                    properties = AssetEndpointProfileUpdateProperties.DeserializeAssetEndpointProfileUpdateProperties(prop.Value, options);
+                    properties = DeviceRegistryAssetEndpointProfileUpdateProperties.DeserializeDeviceRegistryAssetEndpointProfileUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
