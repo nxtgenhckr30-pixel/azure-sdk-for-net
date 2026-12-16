@@ -29,7 +29,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal OracleNetworkAnchorPatch(IList<string> zones, IDictionary<string, string> tags, NetworkAnchorUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal OracleNetworkAnchorPatch(IList<string> zones, IDictionary<string, string> tags, OracleNetworkAnchorUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Zones = zones;
             Tags = tags;
@@ -44,6 +44,6 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public NetworkAnchorUpdateProperties Properties { get; set; }
+        public OracleNetworkAnchorUpdateProperties Properties { get; set; }
     }
 }

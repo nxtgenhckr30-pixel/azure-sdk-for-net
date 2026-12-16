@@ -2848,7 +2848,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.OracleNetworkAnchorPatch"/> instance for mocking. </returns>
-        public static OracleNetworkAnchorPatch OracleNetworkAnchorPatch(IEnumerable<string> zones = default, IDictionary<string, string> tags = default, NetworkAnchorUpdateProperties properties = default)
+        public static OracleNetworkAnchorPatch OracleNetworkAnchorPatch(IEnumerable<string> zones = default, IDictionary<string, string> tags = default, OracleNetworkAnchorUpdateProperties properties = default)
         {
             zones ??= new ChangeTrackingList<string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
@@ -2861,10 +2861,10 @@ namespace Azure.ResourceManager.OracleDatabase.Models
         /// <param name="isOracleToAzureDnsZoneSyncEnabled"> Indicates whether DNS zone sync from OCI to Azure is enabled. </param>
         /// <param name="isOracleDnsListeningEndpointEnabled"> Indicates whether the Oracle DNS listening endpoint is enabled. </param>
         /// <param name="isOracleDnsForwardingEndpointEnabled"> Indicates whether the Oracle DNS forwarding endpoint is enabled. </param>
-        /// <returns> A new <see cref="Models.NetworkAnchorUpdateProperties"/> instance for mocking. </returns>
-        public static NetworkAnchorUpdateProperties NetworkAnchorUpdateProperties(string ociBackupCidrBlock = default, bool? isOracleToAzureDnsZoneSyncEnabled = default, bool? isOracleDnsListeningEndpointEnabled = default, bool? isOracleDnsForwardingEndpointEnabled = default)
+        /// <returns> A new <see cref="Models.OracleNetworkAnchorUpdateProperties"/> instance for mocking. </returns>
+        public static OracleNetworkAnchorUpdateProperties OracleNetworkAnchorUpdateProperties(string ociBackupCidrBlock = default, bool? isOracleToAzureDnsZoneSyncEnabled = default, bool? isOracleDnsListeningEndpointEnabled = default, bool? isOracleDnsForwardingEndpointEnabled = default)
         {
-            return new NetworkAnchorUpdateProperties(ociBackupCidrBlock, isOracleToAzureDnsZoneSyncEnabled, isOracleDnsListeningEndpointEnabled, isOracleDnsForwardingEndpointEnabled, default);
+            return new OracleNetworkAnchorUpdateProperties(ociBackupCidrBlock, isOracleToAzureDnsZoneSyncEnabled, isOracleDnsListeningEndpointEnabled, isOracleDnsForwardingEndpointEnabled, default);
         }
 
         /// <summary> Resource Anchor model. </summary>
@@ -3105,7 +3105,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
             zones ??= new ChangeTrackingList<string>();
             tags ??= new ChangeTrackingDictionary<string, string>();
 
-            return new OracleDBSystemPatch((zones ?? new ChangeTrackingList<string>()).ToList(), tags ?? new ChangeTrackingDictionary<string, string>(), dbSystemUpdateSource is null ? default : new DBSystemUpdateProperties(dbSystemUpdateSource, default), default);
+            return new OracleDBSystemPatch((zones ?? new ChangeTrackingList<string>()).ToList(), tags ?? new ChangeTrackingDictionary<string, string>(), default, default);
         }
 
         /// <summary> Oracle Database DbVersion resource definition. </summary>
@@ -3813,6 +3813,17 @@ namespace Azure.ResourceManager.OracleDatabase.Models
                 systemData,
                 properties,
                 default);
+        }
+
+        /// <summary> The type used for update operations of the NetworkAnchor. </summary>
+        /// <param name="zones"> The availability zones. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Models.OracleNetworkAnchorPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static OracleNetworkAnchorPatch OracleNetworkAnchorPatch(IEnumerable<string> zones, IDictionary<string, string> tags, NetworkAnchorUpdateProperties properties)
+        {
+            return new OracleNetworkAnchorPatch((zones ?? new ChangeTrackingList<string>()).ToList(), tags ?? new ChangeTrackingDictionary<string, string>(), default, default);
         }
 
         /// <summary> CloudExadataInfrastructure resource model. </summary>
