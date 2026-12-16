@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.ContainerRegistry.Models
 
         /// <summary> Authentication type discriminator. The authentication type cannot change once configured. </summary>
         [WirePath("authenticationType")]
-        internal AdditionalAuthenticationType AuthenticationType { get; set; }
+        public AdditionalAuthenticationType AuthenticationType { get; internal set; }
     }
 }

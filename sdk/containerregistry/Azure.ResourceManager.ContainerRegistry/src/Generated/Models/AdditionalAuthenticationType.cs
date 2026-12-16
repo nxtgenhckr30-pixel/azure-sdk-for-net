@@ -12,7 +12,7 @@ using Azure.ResourceManager.ContainerRegistry;
 namespace Azure.ResourceManager.ContainerRegistry.Models
 {
     /// <summary> The type of authentication configuration used by a cache rule to access an upstream registry. </summary>
-    internal readonly partial struct AdditionalAuthenticationType : IEquatable<AdditionalAuthenticationType>
+    public readonly partial struct AdditionalAuthenticationType : IEquatable<AdditionalAuthenticationType>
     {
         private readonly string _value;
         /// <summary> Google Artifact Registry (GAR) authentication via workload identity federation. </summary>
