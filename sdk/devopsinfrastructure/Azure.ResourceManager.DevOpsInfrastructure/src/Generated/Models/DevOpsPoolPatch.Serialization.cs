@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
             }
             ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
-            DevOpsPoolUpdateProperties properties = default;
+            PoolUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
                     {
                         continue;
                     }
-                    properties = DevOpsPoolUpdateProperties.DeserializeDevOpsPoolUpdateProperties(prop.Value, options);
+                    properties = PoolUpdateProperties.DeserializePoolUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

@@ -1,5 +1,5 @@
 directory: specification/deviceregistry/DeviceRegistry.Management
-commit: 5b5fe11b6a4b967743572fffac60726c3fc95ccf
+commit: 6dc45de9f825d32c4219abe9081a0f832f61d969
 repo: Azure/azure-rest-api-specs
 additionalDirectories:
 

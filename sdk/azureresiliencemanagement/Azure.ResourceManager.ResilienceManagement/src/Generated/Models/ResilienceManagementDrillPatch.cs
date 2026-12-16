@@ -26,7 +26,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ResilienceManagementDrillPatch(ManagedServiceIdentity identity, ResilienceManagementDrillUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ResilienceManagementDrillPatch(ManagedServiceIdentity identity, DrillUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Identity = identity;
             Properties = properties;
@@ -37,6 +37,6 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         public ManagedServiceIdentity Identity { get; set; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public ResilienceManagementDrillUpdateProperties Properties { get; set; }
+        public DrillUpdateProperties Properties { get; set; }
     }
 }

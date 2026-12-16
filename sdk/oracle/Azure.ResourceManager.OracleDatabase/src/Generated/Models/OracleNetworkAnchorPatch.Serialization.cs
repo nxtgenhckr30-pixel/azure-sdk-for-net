@@ -165,7 +165,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
             }
             IList<string> zones = default;
             IDictionary<string, string> tags = default;
-            OracleNetworkAnchorUpdateProperties properties = default;
+            NetworkAnchorUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -217,7 +217,7 @@ namespace Azure.ResourceManager.OracleDatabase.Models
                     {
                         continue;
                     }
-                    properties = OracleNetworkAnchorUpdateProperties.DeserializeOracleNetworkAnchorUpdateProperties(prop.Value, options);
+                    properties = NetworkAnchorUpdateProperties.DeserializeNetworkAnchorUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

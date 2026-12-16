@@ -368,7 +368,7 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.DevOpsPoolPatch"/> instance for mocking. </returns>
-        public static DevOpsPoolPatch DevOpsPoolPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, DevOpsPoolUpdateProperties properties = default)
+        public static DevOpsPoolPatch DevOpsPoolPatch(ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, PoolUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -382,10 +382,10 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
         /// <param name="fabricProfile"> Defines the type of fabric the agent will run on. </param>
         /// <param name="devCenterProjectResourceId"> The resource id of the DevCenter Project the pool belongs to. </param>
         /// <param name="runtimeWorkFolder"> The target work folder of the task agent on the machine. </param>
-        /// <returns> A new <see cref="Models.DevOpsPoolUpdateProperties"/> instance for mocking. </returns>
-        public static DevOpsPoolUpdateProperties DevOpsPoolUpdateProperties(DevOpsInfrastructureProvisioningState? provisioningState = default, int? maximumConcurrency = default, DevOpsOrganizationProfile organizationProfile = default, DevOpsPoolAgentProfile agentProfile = default, DevOpsFabricProfile fabricProfile = default, string devCenterProjectResourceId = default, string runtimeWorkFolder = default)
+        /// <returns> A new <see cref="Models.PoolUpdateProperties"/> instance for mocking. </returns>
+        public static PoolUpdateProperties PoolUpdateProperties(DevOpsInfrastructureProvisioningState? provisioningState = default, int? maximumConcurrency = default, DevOpsOrganizationProfile organizationProfile = default, DevOpsPoolAgentProfile agentProfile = default, DevOpsFabricProfile fabricProfile = default, string devCenterProjectResourceId = default, string runtimeWorkFolder = default)
         {
-            return new DevOpsPoolUpdateProperties(
+            return new PoolUpdateProperties(
                 provisioningState,
                 maximumConcurrency,
                 organizationProfile,
@@ -665,17 +665,6 @@ namespace Azure.ResourceManager.DevOpsInfrastructure.Models
                 default,
                 default,
                 default);
-        }
-
-        /// <summary> The type used for update operations of the Pool. </summary>
-        /// <param name="identity"> The managed service identities assigned to this resource. </param>
-        /// <param name="tags"> Resource tags. </param>
-        /// <param name="properties"></param>
-        /// <returns> A new <see cref="Models.DevOpsPoolPatch"/> instance for mocking. </returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static DevOpsPoolPatch DevOpsPoolPatch(ManagedServiceIdentity identity, IDictionary<string, string> tags, PoolUpdateProperties properties)
-        {
-            return new DevOpsPoolPatch(identity, tags ?? new ChangeTrackingDictionary<string, string>(), default, default);
         }
     }
 }

@@ -107,7 +107,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Tests
 
             var patch = new KeyVaultSecretProviderClassPatch()
             {
-                Properties = new AzureKeyVaultSecretProviderClassUpdateProperties()
+                Properties = new KeyVaultSecretProviderClassUpdateProperties()
                 {
                     Objects = CreateObjectString(secretNameA, secretNameB)
                 }

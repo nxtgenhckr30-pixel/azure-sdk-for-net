@@ -27,7 +27,7 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal ApplicationGatewayForContainersSecurityPolicyPatch(IDictionary<string, string> tags, ApplicationGatewayForContainersSecurityPolicyUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationGatewayForContainersSecurityPolicyPatch(IDictionary<string, string> tags, SecurityPolicyUpdateProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             Tags = tags;
             Properties = properties;
@@ -38,6 +38,6 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
         public IDictionary<string, string> Tags { get; }
 
         /// <summary> The resource-specific properties for this resource. </summary>
-        public ApplicationGatewayForContainersSecurityPolicyUpdateProperties Properties { get; set; }
+        public SecurityPolicyUpdateProperties Properties { get; set; }
     }
 }

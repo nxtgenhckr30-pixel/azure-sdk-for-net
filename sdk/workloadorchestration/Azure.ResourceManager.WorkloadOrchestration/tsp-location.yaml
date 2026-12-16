@@ -1,4 +1,4 @@
 directory: specification/edge/Microsoft.Edge.ConfigurationManager.Management
-commit: 1959975cadf9c431731ba5f0b95360141fbae06c
+commit: b114e385b28a5f4c31ed2635d8ed11195c2b08fa
 repo: Azure/azure-rest-api-specs
 emitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json

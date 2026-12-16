@@ -99,7 +99,7 @@ namespace Azure.ResourceManager.SecretsStoreExtension.Samples
 {
 ["example-tag"] = "example-tag-value"
 },
-                Properties = new AzureKeyVaultSecretProviderClassUpdateProperties
+                Properties = new KeyVaultSecretProviderClassUpdateProperties
                 {
                     KeyvaultName = "example-ssc-key-vault",
                     ClientId = Guid.Parse("00000000-0000-0000-0000-000000000000"),

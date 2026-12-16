@@ -157,7 +157,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
             }
             ManagedServiceIdentity identity = default;
             IDictionary<string, string> tags = default;
-            PureStoragePoolUpdateProperties properties = default;
+            StoragePoolUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -197,7 +197,7 @@ namespace Azure.ResourceManager.PureStorageBlock.Models
                     {
                         continue;
                     }
-                    properties = PureStoragePoolUpdateProperties.DeserializePureStoragePoolUpdateProperties(prop.Value, options);
+                    properties = StoragePoolUpdateProperties.DeserializeStoragePoolUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
