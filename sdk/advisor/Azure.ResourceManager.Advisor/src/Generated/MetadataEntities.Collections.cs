@@ -50,7 +50,7 @@ namespace Azure.ResourceManager.Advisor
                     {
                         yield break;
                     }
-                    MetadataEntityListResult result = MetadataEntityListResult.FromResponse(response);
+                    AdvisorMetadataEntityListResult result = AdvisorMetadataEntityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AdvisorMetadataEntityData>.FromValues((IReadOnlyList<AdvisorMetadataEntityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
@@ -119,7 +119,7 @@ namespace Azure.ResourceManager.Advisor
                     {
                         yield break;
                     }
-                    MetadataEntityListResult result = MetadataEntityListResult.FromResponse(response);
+                    AdvisorMetadataEntityListResult result = AdvisorMetadataEntityListResult.FromResponse(response);
                     nextPage = result.NextLink;
                     yield return Page<AdvisorMetadataEntityData>.FromValues((IReadOnlyList<AdvisorMetadataEntityData>)result.Value, nextPage?.IsAbsoluteUri == true ? nextPage.AbsoluteUri : nextPage?.OriginalString, response);
                     if (nextPage == null)
