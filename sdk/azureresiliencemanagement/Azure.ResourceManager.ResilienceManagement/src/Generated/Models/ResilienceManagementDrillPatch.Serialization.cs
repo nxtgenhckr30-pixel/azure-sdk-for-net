@@ -140,7 +140,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                 return null;
             }
             ManagedServiceIdentity identity = default;
-            DrillUpdateProperties properties = default;
+            ResilienceManagementDrillUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -159,7 +159,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
                     {
                         continue;
                     }
-                    properties = DrillUpdateProperties.DeserializeDrillUpdateProperties(prop.Value, options);
+                    properties = ResilienceManagementDrillUpdateProperties.DeserializeResilienceManagementDrillUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")

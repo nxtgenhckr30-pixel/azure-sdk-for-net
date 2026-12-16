@@ -1459,7 +1459,7 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="identity"> The managed service identities assigned to this resource. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.ResilienceManagementDrillPatch"/> instance for mocking. </returns>
-        public static ResilienceManagementDrillPatch ResilienceManagementDrillPatch(ManagedServiceIdentity identity = default, DrillUpdateProperties properties = default)
+        public static ResilienceManagementDrillPatch ResilienceManagementDrillPatch(ManagedServiceIdentity identity = default, ResilienceManagementDrillUpdateProperties properties = default)
         {
             return new ResilienceManagementDrillPatch(identity, properties, default);
         }
@@ -1473,10 +1473,10 @@ namespace Azure.ResourceManager.ResilienceManagement.Models
         /// <param name="monitoringProperties"> Monitoring properties of the Drill. </param>
         /// <param name="healthModelMonitoringProperties"> Azure Health Model monitoring properties of the Drill. Send null to clear the selection. </param>
         /// <param name="sliMonitoringProperties"> SLI monitoring properties of the Drill. Send null to clear the selection; the submitted slis array is the new desired state. </param>
-        /// <returns> A new <see cref="Models.DrillUpdateProperties"/> instance for mocking. </returns>
-        public static DrillUpdateProperties DrillUpdateProperties(RecoveryPlanPropertiesOfDrill recoveryPlanProperties = default, GoalAssignmentPropertiesOfDrill goalAssignmentProperties = default, AssetPropertiesOfDrill drillAssetProperties = default, ChaosResourcePropertiesOfDrill chaosResourceProperties = default, ResilienceManagementRbacSetupMode? rbacSetupMode = default, MonitoringPropertiesOfDrill monitoringProperties = default, HealthModelMonitoringProperties healthModelMonitoringProperties = default, SliMonitoringProperties sliMonitoringProperties = default)
+        /// <returns> A new <see cref="Models.ResilienceManagementDrillUpdateProperties"/> instance for mocking. </returns>
+        public static ResilienceManagementDrillUpdateProperties ResilienceManagementDrillUpdateProperties(RecoveryPlanPropertiesOfDrill recoveryPlanProperties = default, GoalAssignmentPropertiesOfDrill goalAssignmentProperties = default, AssetPropertiesOfDrill drillAssetProperties = default, ChaosResourcePropertiesOfDrill chaosResourceProperties = default, ResilienceManagementRbacSetupMode? rbacSetupMode = default, MonitoringPropertiesOfDrill monitoringProperties = default, HealthModelMonitoringProperties healthModelMonitoringProperties = default, SliMonitoringProperties sliMonitoringProperties = default)
         {
-            return new DrillUpdateProperties(
+            return new ResilienceManagementDrillUpdateProperties(
                 recoveryPlanProperties,
                 goalAssignmentProperties,
                 drillAssetProperties,
