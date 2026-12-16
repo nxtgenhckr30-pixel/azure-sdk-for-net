@@ -12,21 +12,21 @@ using Azure.Core;
 namespace Azure.ResourceManager.ServiceNetworking.Models
 {
     /// <summary> The updatable properties of the SecurityPolicy. </summary>
-    public partial class SecurityPolicyUpdateProperties
+    public partial class ApplicationGatewayForContainersSecurityPolicyUpdateProperties
     {
         /// <summary> Keeps track of any properties unknown to the library. </summary>
         private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;
 
-        /// <summary> Initializes a new instance of <see cref="SecurityPolicyUpdateProperties"/>. </summary>
-        public SecurityPolicyUpdateProperties()
+        /// <summary> Initializes a new instance of <see cref="ApplicationGatewayForContainersSecurityPolicyUpdateProperties"/>. </summary>
+        public ApplicationGatewayForContainersSecurityPolicyUpdateProperties()
         {
         }
 
-        /// <summary> Initializes a new instance of <see cref="SecurityPolicyUpdateProperties"/>. </summary>
+        /// <summary> Initializes a new instance of <see cref="ApplicationGatewayForContainersSecurityPolicyUpdateProperties"/>. </summary>
         /// <param name="wafPolicy"> Web Application Firewall Policy of the Traffic Controller Security Policy. Single Security Policy can have only one policy type set. </param>
         /// <param name="ipAccessRulesPolicy"> Ip Access Policy of the Traffic Controller Security Policy. Single Security Policy can have only one policy type set. </param>
         /// <param name="additionalBinaryDataProperties"> Keeps track of any properties unknown to the library. </param>
-        internal SecurityPolicyUpdateProperties(WafPolicy wafPolicy, ServiceNetworkingIPAccessRulesPolicy ipAccessRulesPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
+        internal ApplicationGatewayForContainersSecurityPolicyUpdateProperties(WafPolicy wafPolicy, ServiceNetworkingIPAccessRulesPolicy ipAccessRulesPolicy, IDictionary<string, BinaryData> additionalBinaryDataProperties)
         {
             WafPolicy = wafPolicy;
             IPAccessRulesPolicy = ipAccessRulesPolicy;

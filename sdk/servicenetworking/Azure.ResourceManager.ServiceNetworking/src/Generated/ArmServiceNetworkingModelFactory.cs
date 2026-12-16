@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Azure.Core;
 using Azure.ResourceManager.Models;
@@ -134,7 +135,7 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
         /// <param name="tags"> Resource tags. </param>
         /// <param name="properties"> The resource-specific properties for this resource. </param>
         /// <returns> A new <see cref="Models.ApplicationGatewayForContainersSecurityPolicyPatch"/> instance for mocking. </returns>
-        public static ApplicationGatewayForContainersSecurityPolicyPatch ApplicationGatewayForContainersSecurityPolicyPatch(IDictionary<string, string> tags = default, SecurityPolicyUpdateProperties properties = default)
+        public static ApplicationGatewayForContainersSecurityPolicyPatch ApplicationGatewayForContainersSecurityPolicyPatch(IDictionary<string, string> tags = default, ApplicationGatewayForContainersSecurityPolicyUpdateProperties properties = default)
         {
             tags ??= new ChangeTrackingDictionary<string, string>();
 
@@ -143,10 +144,10 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
 
         /// <param name="wafPolicyId"> Resource ID of the WAF. </param>
         /// <param name="rules"> Ip Access Policy Rules List. </param>
-        /// <returns> A new <see cref="Models.SecurityPolicyUpdateProperties"/> instance for mocking. </returns>
-        public static SecurityPolicyUpdateProperties SecurityPolicyUpdateProperties(ResourceIdentifier wafPolicyId = default, IEnumerable<ServiceNetworkingIPAccessRule> rules = default)
+        /// <returns> A new <see cref="Models.ApplicationGatewayForContainersSecurityPolicyUpdateProperties"/> instance for mocking. </returns>
+        public static ApplicationGatewayForContainersSecurityPolicyUpdateProperties ApplicationGatewayForContainersSecurityPolicyUpdateProperties(ResourceIdentifier wafPolicyId = default, IEnumerable<ServiceNetworkingIPAccessRule> rules = default)
         {
-            return new SecurityPolicyUpdateProperties(wafPolicyId is null ? default : new WafPolicy(wafPolicyId, default), rules is null ? default : new ServiceNetworkingIPAccessRulesPolicy((rules ?? new ChangeTrackingList<ServiceNetworkingIPAccessRule>()).ToList(), default), default);
+            return new ApplicationGatewayForContainersSecurityPolicyUpdateProperties(wafPolicyId is null ? default : new WafPolicy(wafPolicyId, default), rules is null ? default : new ServiceNetworkingIPAccessRulesPolicy((rules ?? new ChangeTrackingList<ServiceNetworkingIPAccessRule>()).ToList(), default), default);
         }
 
         /// <param name="id"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>
@@ -243,6 +244,16 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
                 systemData,
                 groupId is null && requiredMembers is null && requiredZoneNames is null && provisioningState is null ? default : new ServiceNetworkingPrivateLinkResourceProperties(groupId, (requiredMembers ?? new ChangeTrackingList<string>()).ToList(), (requiredZoneNames ?? new ChangeTrackingList<string>()).ToList(), provisioningState, default),
                 default);
+        }
+
+        /// <summary> The type used for update operations of the SecurityPolicy. </summary>
+        /// <param name="tags"> Resource tags. </param>
+        /// <param name="properties"></param>
+        /// <returns> A new <see cref="Models.ApplicationGatewayForContainersSecurityPolicyPatch"/> instance for mocking. </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static ApplicationGatewayForContainersSecurityPolicyPatch ApplicationGatewayForContainersSecurityPolicyPatch(IDictionary<string, string> tags, SecurityPolicyUpdateProperties properties)
+        {
+            return new ApplicationGatewayForContainersSecurityPolicyPatch(tags ?? new ChangeTrackingDictionary<string, string>(), default, default);
         }
     }
 }

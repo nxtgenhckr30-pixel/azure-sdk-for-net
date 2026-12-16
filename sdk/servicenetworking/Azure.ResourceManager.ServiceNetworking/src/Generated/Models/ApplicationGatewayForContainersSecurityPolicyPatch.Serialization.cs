@@ -149,7 +149,7 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
                 return null;
             }
             IDictionary<string, string> tags = default;
-            SecurityPolicyUpdateProperties properties = default;
+            ApplicationGatewayForContainersSecurityPolicyUpdateProperties properties = default;
             IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();
             foreach (var prop in element.EnumerateObject())
             {
@@ -180,7 +180,7 @@ namespace Azure.ResourceManager.ServiceNetworking.Models
                     {
                         continue;
                     }
-                    properties = SecurityPolicyUpdateProperties.DeserializeSecurityPolicyUpdateProperties(prop.Value, options);
+                    properties = ApplicationGatewayForContainersSecurityPolicyUpdateProperties.DeserializeApplicationGatewayForContainersSecurityPolicyUpdateProperties(prop.Value, options);
                     continue;
                 }
                 if (options.Format != "W")
